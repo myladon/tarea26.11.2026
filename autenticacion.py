@@ -146,13 +146,21 @@ def iniciar_sesion(usuario, password):
 
 # ---------- interfaz de consola ----------
 
-def menu_acceso():
-    """Muestra el menú de acceso. Devuelve el usuario que inició sesión, o None si elige salir."""
+def menu_acceso(permitir_registro=True):
+    """Muestra el menú de acceso. Devuelve el usuario que inició sesión, o None si elige salir.
+
+    Con permitir_registro=False el menú no ofrece crear cuentas: solo iniciar sesión o salir.
+    """
     while True:
         print("\n=== Acceso ===")
         print("1. Iniciar sesión")
-        print("2. Crear cuenta")
-        print("3. Salir")
+        if permitir_registro:
+            print("2. Crear cuenta")
+            print("3. Salir")
+            opcion_salir = "3"
+        else:
+            print("2. Salir")
+            opcion_salir = "2"
         opcion = input("Elija una opción: ").strip()
 
         try:
@@ -163,7 +171,7 @@ def menu_acceso():
                 print(f"Bienvenido, {usuario}")
                 return usuario
 
-            elif opcion == "2":
+            elif opcion == "2" and permitir_registro:
                 usuario = input("Nuevo usuario: ")
                 password = getpass.getpass(
                     f"Contraseña (mínimo {LARGO_MINIMO_PASSWORD} caracteres): "
@@ -173,7 +181,7 @@ def menu_acceso():
                 registrar_usuario(usuario, password)
                 print("Cuenta creada. Ahora inicie sesión.")
 
-            elif opcion == "3":
+            elif opcion == opcion_salir:
                 return None
 
             else:

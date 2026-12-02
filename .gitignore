@@ -1,3 +1,10 @@
+
+
+
+# user files so the usuarios file doesn't leak
+usuarios.json
+
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
@@ -7,6 +14,7 @@ __pycache__/
 *.so
 
 # Distribution / packaging
+.debug
 .Python
 build/
 develop-eggs/
