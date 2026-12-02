@@ -2,6 +2,8 @@ import os
 from dotenv import load_dotenv
 import requests
 
+import autenticacion
+
 load_dotenv()
 
 class ErrorAPIClima(Exception):
@@ -52,15 +54,20 @@ class APIClima:
         except ValueError:
             raise ErrorAPIClima("La API devolvió una respuesta que no es JSON válido")
 
-api_clima = APIClima(token=os.getenv("token_weather_api"))
 
-def main():
+def sesion_clima(api_clima, usuario):
+    """Consulta el clima mientras la sesión esté abierta. 'exit' cierra la sesión."""
+    print(f"\nSesión iniciada como {usuario}. Escriba 'exit' para cerrar sesión.")
+
     while True:
-        lugar = input("Ingrese el lugar de donde quiere obtener el clima: ")
+        lugar = input("Ingrese el lugar de donde quiere obtener el clima: ").strip()
 
         if lugar == "exit":
-            print("Saliendo del programa")
+            print("Sesión cerrada")
             break
+
+        if not lugar:
+            continue
 
         try:
             data = api_clima.obtener_clima(location=lugar)
@@ -74,4 +81,27 @@ def main():
         print(f"Humedad: {data['current']['humidity']}%")
         print(f"Viento: {data['current']['wind_kph']} km/h")
 
-main()
+
+def main():
+    token = os.getenv("token_weather_api")
+    if not token:
+        print("Falta 'token_weather_api' en el archivo .env")
+        return
+
+    api_clima = APIClima(token=token)
+
+    try:
+        while True:
+            usuario = autenticacion.menu_acceso()  # None si la persona elige salir
+
+            if usuario is None:
+                print("Saliendo del programa")
+                break
+
+            sesion_clima(api_clima, usuario)
+    except (KeyboardInterrupt, EOFError):
+        print("\nSaliendo del programa")
+
+
+if __name__ == "__main__":
+    main()
