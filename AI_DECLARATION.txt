@@ -1,0 +1,8 @@
+Artificial Intelligence (Copilot) Was used for ASSISTING in making this work. it was not used solely to code this. it was used to assist me
+in coding this. I hope this is understandable, As I am writting this at 1 AM.
+
+Claude was also used to figure out how to extract the relevant data from the weather api call.
+It was also used to join the python files together and make sure it all works while neatly keeping the code tracked properly.
+It wasn't over used, atleast i tried to. 
+
+- Ivan Farias

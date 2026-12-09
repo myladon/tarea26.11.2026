@@ -1,9 +1,5 @@
-
-
-
-# user files so the usuarios file doesn't leak
+# extra stuff
 usuarios.json
-
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

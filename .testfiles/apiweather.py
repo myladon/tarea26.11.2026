@@ -19,7 +19,7 @@ class APIClima:
         )
         data = response.json()
         return data
-api_clima = APIClima( token = os.getenv("token_weather_api") )
+api_clima = APIClima( token = os.getenv("WEATHERAPI") )
 
 def main():
     while True:
